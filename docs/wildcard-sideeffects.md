@@ -13,6 +13,7 @@ Bun supports all standard glob patterns:
 ### Basic Patterns
 
 - **`*`** - Matches zero or more characters within a path segment
+
   ```json
   {
     "sideEffects": ["src/effects/*.js"]
@@ -29,6 +30,7 @@ Bun supports all standard glob patterns:
 ### Character Classes
 
 - **`[abc]`** - Matches any character in the set
+
   ```json
   {
     "sideEffects": ["src/file[123].js"]
@@ -53,7 +55,7 @@ Bun supports all standard glob patterns:
 
 ### Globstar
 
-- **`**`** - Matches zero or more path segments
+- **`**`\*\* - Matches zero or more path segments
   ```json
   {
     "sideEffects": ["src/**/effects/*.js"]
@@ -158,7 +160,11 @@ CSS files in glob patterns are automatically ignored for tree-shaking purposes, 
 
 ```json
 {
-  "sideEffects": ["src/effects/file1.js", "src/effects/file2.js", "src/effects/file3.js"]
+  "sideEffects": [
+    "src/effects/file1.js",
+    "src/effects/file2.js",
+    "src/effects/file3.js"
+  ]
 }
 ```
 
@@ -206,7 +212,7 @@ Group related patterns using brace expansion:
 {
   "sideEffects": [
     "src/polyfills/*.js",
-    "src/effects/*.js", 
+    "src/effects/*.js",
     "src/setup/*.js"
   ]
 }
